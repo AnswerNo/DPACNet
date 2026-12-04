@@ -1,12 +1,10 @@
-# DPACNet
+# DPACNet: A Dual Physics-AI Collaborative Network for Joint Wind Speed and Power Forecasting
 
-**A Dual Physics-AI Collaborative Network for Joint Wind Speed and Power Forecasting**
+> Wuyang Zhang, Hongwei Zhao, Lei Liu, Jiahui Huang, and Bin Li  
+> *Sustainable Energy, Grids and Networks*, 2026, Article 102649  
+> [Paper](https://doi.org/10.1016/j.segan.2026.102649) · [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S235246772600531X)
 
-Wuyang Zhang, Hongwei Zhao, Lei Liu, Jiahui Huang, and Bin Li  
-*Sustainable Energy, Grids and Networks*, 2026, Article 102649  
-[Paper](https://doi.org/10.1016/j.segan.2026.102649) · [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S235246772600531X)
-
-## Abstract
+## 1. Abstract
 
 Accurate Wind Power Forecasting (WPF) is essential for safe and stable grid operation. Existing end-to-end forecasting models learn a direct mapping from historical observations and meteorological forecasts to future power output, yet often fail to explicitly model the physical causal chain underlying wind power generation. This limits their ability to capture the coherent evolution from large-scale meteorology to local wind fields and ultimately to turbine-level power, thereby constraining refined forecasting performance. To address this, we propose the Dual Physics-AI Collaborative Network (DPACNet), a cascaded dual-branch framework linking turbine-level wind-speed forecasting with power prediction. Following the physical process of wind power generation, DPACNet first forecasts turbine-level wind speed and then converts it into power output. The wind-speed module combines AI-driven learning with Navier–Stokes-inspired dynamics to capture local wind-field evolution, while the power module adopts wind-power-curve mechanisms as its backbone to model the wind-speed–to-power relationship. To improve coordination between the two modules, an end-to-end joint fine-tuning strategy is introduced to reduce error amplification in the cascaded forecasting process. This makes DPACNet the first physical–AI dual-branch collaborative model in WPF that explicitly follows the physical causal chain. Extensive experiments on the real-world SDWPF dataset show that DPACNet outperforms both general-purpose and physics–AI hybrid baselines, reducing wind-speed and power RMSE by up to 35.54% and 38.64%, respectively, thus highlighting its architectural superiority. Moreover, learned fusion weights and spectral-energy analysis provide interpretable evidence of how physical knowledge and AI-driven learning collaborate adaptively.
 
@@ -14,23 +12,36 @@ Accurate Wind Power Forecasting (WPF) is essential for safe and stable grid oper
 
 *The overall framework of Dual Physics-AI Collaborative Network (DPACNet). (a) Two-stage training process; (b) Structures of two collaborative forecasting modules and schematic diagram of the joint fine-tuning strategy.*
 
-## Dataset
+## 2. Requirements
 
-Download [SDWPF](https://doi.org/10.6084/m9.figshare.24798654) and follow the data preparation and preprocessing steps in reference [46], Zhou et al., *SDWPF: A Dataset for Spatial Dynamic Wind Power Forecasting over a Large Turbine Array*, *Scientific Data* 11, 649 (2024). [Dataset paper](https://doi.org/10.1038/s41597-024-03427-5)
+Python 3.11.15 (`py311`) with the PyTorch CUDA 12.8 build.
 
-## Training
+```text
+torch==2.11.0+cu128
+numpy==2.3.5
+pandas==3.0.3
+scikit-learn==1.9.0
+```
 
-- Stage 1: Wind Speed Collaborative Forecasting Module ([WSCFM](WSCFM/))
-- Stage 2: Wind Power Collaborative Forecasting Module ([WPCFM](WPCFM/))
-- Joint fine-tuning: [JFTS](Joint_fine-tuning/)
+## 3. Dataset
+
+Download [SDWPF](https://doi.org/10.6084/m9.figshare.24798654) and follow the preprocessing steps described by Zhou et al. in *SDWPF: A Dataset for Spatial Dynamic Wind Power Forecasting over a Large Turbine Array*, *Scientific Data* 11, 649 (2024). [Dataset paper](https://doi.org/10.1038/s41597-024-03427-5)
+
+## 4. Training
+
+- Stage 1: 单独训练 Wind Speed Collaborative Forecasting Module ([WSCFM](WSCFM/))
+- Stage 2: 单独训练 Wind Power Collaborative Forecasting Module ([WPCFM](WPCFM/))
+- DPACNet Joint fine-tuning: 使用 [JFTS](Joint_fine-tuning/) 联合训练两个模块
+
+可以直接使用以下命令启动训练。
 
 ```bash
 python train.py
 ```
 
-## Wind power forecasting results
+## 5. Wind power forecasting results
 
-Table 2 of the paper reports average SDWPF results for 12 input steps and 6 forecast steps at 10-minute intervals. JFTS stands for Joint Fine-Tuning Strategy. The MSE heading follows the paper.
+Table 2 of the paper reports average SDWPF results for 12 input steps and 6 forecast steps at 10-minute intervals. JFTS stands for Joint Fine-Tuning Strategy.
 
 | Method | MAE (kW) ↓ | MSE (%) ↓ | RMSE (kW) ↓ | R² ↑ |
 | --- | ---: | ---: | ---: | ---: |
@@ -46,7 +57,9 @@ Table 2 of the paper reports average SDWPF results for 12 input steps and 6 fore
 | DPACNet without JFTS | 60.6499 | 135.9449 | 116.5954 | 0.8837 |
 | **DPACNet with JFTS** | **54.9408** | **115.2668** | **107.3624** | **0.9014** |
 
-## Citation
+## 6. Citation
+
+If you find our work useful in your research, please consider citing:
 
 ```bibtex
 @article{zhang2026dpacnet,
@@ -59,6 +72,4 @@ Table 2 of the paper reports average SDWPF results for 12 input steps and 6 fore
 }
 ```
 
-## Contact
-
-[zhangwuyang@mail.ustc.edu.cn](mailto:zhangwuyang@mail.ustc.edu.cn)
+If you have any problems, contact me via [zhangwuyang@mail.ustc.edu.cn](mailto:zhangwuyang@mail.ustc.edu.cn).
