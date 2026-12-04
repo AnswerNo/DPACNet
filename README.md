@@ -1,4 +1,4 @@
-# DPACNet: A Dual Physics-AI Collaborative Network for Joint Wind Speed and Power Forecasting
+**DPACNet: A Dual Physics-AI Collaborative Network for Joint Wind Speed and Power Forecasting**
 
 > Wuyang Zhang, Hongwei Zhao, Lei Liu, Jiahui Huang, and Bin Li  
 > *Sustainable Energy, Grids and Networks*, 2026, Article 102649  
