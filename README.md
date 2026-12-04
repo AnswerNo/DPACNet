@@ -1,8 +1,10 @@
-**DPACNet: A Dual Physics-AI Collaborative Network for Joint Wind Speed and Power Forecasting**
+## DPACNet: Dual Physics-AI for Joint Wind Speed and Power Forecasting
 
-> Wuyang Zhang, Hongwei Zhao, Lei Liu, Jiahui Huang, and Bin Li  
-> *Sustainable Energy, Grids and Networks*, 2026, Article 102649  
-> [Paper](https://doi.org/10.1016/j.segan.2026.102649) · [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S235246772600531X)
+<h3>
+Wuyang Zhang, Hongwei Zhao, Lei Liu, Jiahui Huang, and Bin Li<br>
+<em>Sustainable Energy, Grids and Networks</em>, 2026, Article 102649<br>
+<a href="https://doi.org/10.1016/j.segan.2026.102649">Paper</a> · <a href="https://www.sciencedirect.com/science/article/pii/S235246772600531X">ScienceDirect</a>
+</h3>
 
 ## 1. Abstract
 
@@ -14,7 +16,7 @@ Accurate Wind Power Forecasting (WPF) is essential for safe and stable grid oper
 
 ## 2. Requirements
 
-Python 3.11.15 (`py311`) with the PyTorch CUDA 12.8 build.
+Python 3.11 with the PyTorch CUDA 12.8 build.
 
 ```text
 torch==2.11.0+cu128
@@ -29,11 +31,11 @@ Download [SDWPF](https://doi.org/10.6084/m9.figshare.24798654) and follow the pr
 
 ## 4. Training
 
-- Stage 1: 单独训练 Wind Speed Collaborative Forecasting Module ([WSCFM](WSCFM/))
-- Stage 2: 单独训练 Wind Power Collaborative Forecasting Module ([WPCFM](WPCFM/))
-- DPACNet Joint fine-tuning: 使用 [JFTS](Joint_fine-tuning/) 联合训练两个模块
+- Stage 1: Train the Wind Speed Collaborative Forecasting Module ([WSCFM](WSCFM/)) independently.
+- Stage 2: Train the Wind Power Collaborative Forecasting Module ([WPCFM](WPCFM/)) independently.
+- Joint fine-tuning: Fine-tune both modules together using the [Joint Fine-Tuning Strategy (JFTS)](Joint_fine-tuning/).
 
-可以直接使用以下命令启动训练。
+Use the following command to start training.
 
 ```bash
 python train.py
